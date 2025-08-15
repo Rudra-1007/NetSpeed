@@ -1,0 +1,79 @@
+    body {
+        margin: 0;
+        font-family: Arial, sans-serif;
+        background: linear-gradient(135deg, #141E30, #243B55);
+        color: white;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        height: 100vh;
+    }
+    h1 { margin-bottom: 10px; }
+
+    .speedometer {
+        position: relative;
+        width: 300px;
+        height: 300px;
+        border-radius: 50%;
+        background: radial-gradient(circle, #1f2a44, #141E30);
+        border: 10px solid rgba(255,255,255,0.1);
+    }
+
+    /* Needle */
+    .needle {
+        position: absolute;
+        width: 4px;
+        height: 120px;
+        background: red;
+        top: 50%;
+        left: 50%;
+        transform-origin: bottom center;
+        transform: translate(-50%, -100%) rotate(-120deg);
+        transition: transform 0.05s linear;
+    }
+
+    /* Center circle */
+    .center {
+        position: absolute;
+        width: 20px;
+        height: 20px;
+        background: white;
+        border-radius: 50%;
+        top: 50%;
+        left: 50%;
+        transform: translate(-50%, -50%);
+    }
+
+    /* Speed value inside dial */
+    .speed-value {
+        position: absolute;
+        bottom: 30px;
+        width: 100%;
+        text-align: center;
+        font-size: 2em;
+        font-weight: bold;
+    }
+
+    /* Button */
+    .btn {
+        margin-top: 20px;
+        padding: 10px 20px;
+        background: #00c6ff;
+        border: none;
+        border-radius: 20px;
+        color: white;
+        font-size: 1em;
+        cursor: pointer;
+        transition: transform 0.2s;
+    }
+    .btn:hover { transform: scale(1.05); }
+
+    /* Results text */
+    .results { margin-top: 20px; text-align: center; }
+
+    @media (max-width: 500px) {
+        .speedometer { width: 200px; height: 200px; }
+        .needle { height: 80px; }
+        .speed-value { font-size: 1.5em; }
+    }
